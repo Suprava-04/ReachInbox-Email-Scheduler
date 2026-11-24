@@ -1,0 +1,70 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CampaignStatus {
+  DRAFT
+  SCHEDULED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum RecipientStatus {
+  PENDING
+  QUEUED
+  SENT
+  FAILED
+}
+
+model Campaign {
+  id              String         @id @default(cuid())
+  subject         String
+  body            String
+  scheduledAt     DateTime
+  status          CampaignStatus @default(DRAFT)
+  minDelaySeconds Int            @default(10)
+  hourlyLimit     Int            @default(100)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  recipients      Recipient[]
+}
+
+model Recipient {
+  id         String          @id @default(cuid())
+  email      String
+  status     RecipientStatus @default(PENDING)
+  sentAt     DateTime?
+  error      String?
+  campaignId String
+  senderId   String?
+
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  sender     Sender?  @relation(fields: [senderId], references: [id])
+
+  @@unique([campaignId, email])
+  @@index([senderId])
+}
+
+model Sender {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  smtpHost     String
+  smtpPort     Int      @default(587)
+  smtpUser     String
+  smtpPassword String
+  hourlyLimit  Int      @default(100)
+  enabled      Boolean  @default(true)
+  lastUsedAt   DateTime?
+  createdAt    DateTime @default(now())
+
+  recipients   Recipient[]
+}
