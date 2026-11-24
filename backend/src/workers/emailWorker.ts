@@ -7,11 +7,15 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-const connection = new IORedis({
-  host: "127.0.0.1",
-  port: 6379,
-  maxRetriesPerRequest: null,
-});
+const connection = process.env.REDIS_URL
+  ? new IORedis(process.env.REDIS_URL, {
+      maxRetriesPerRequest: null,
+    })
+  : new IORedis({
+      host: "127.0.0.1",
+      port: 6379,
+      maxRetriesPerRequest: null,
+    });
 
 // Atomically enforces minimum delay and hourly limit per campaign.
 const rateLimitScript = `
