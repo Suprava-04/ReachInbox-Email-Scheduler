@@ -125,9 +125,9 @@ Start the backend:
 npm run dev
 ```
 
-Backend URL: http://localhost:5000
+Backend URL: https://reachinbox-backend-hjgn.onrender.com
 
-Bull Board: http://localhost:5000/admin/queues
+Bull Board: https://reachinbox-backend-hjgn.onrender.com/admin/queues
 
 ### Frontend Setup
 
