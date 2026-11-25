@@ -91,7 +91,7 @@ function ComposeEmail({ onClose, onSchedule }: ComposeEmailProps) {
     setSubmitting(true);
 
     try {
-      const response = await fetch("https://reachinbox-backend-hjgn.onrender.com/api/campaigns", {
+      const response = await fetch("https://reachinbox-backend-hjgn.onrender.com/api/campaigns", { 
         method: "POST",
         headers: {
           "Content-Type": "application/json",
